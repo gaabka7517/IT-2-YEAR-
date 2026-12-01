@@ -1,0 +1,6 @@
+{
+  "name": "CohortRegistry",
+  "description": "Student group registration and cohort capacity management system for Groups A through G.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
