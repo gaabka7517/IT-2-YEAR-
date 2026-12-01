@@ -142,6 +142,10 @@ interface RegistryContextValue {
   ) => Promise<ActionResult<Group>>;
   loginAdmin: (email: string, password: string) => Promise<ActionResult<AdminProfile>>;
   logoutAdmin: () => Promise<void>;
+  isPasswordRecovery: boolean;
+  requestPasswordReset: (email: string) => Promise<ActionResult>;
+  completePasswordReset: (newPassword: string) => Promise<ActionResult>;
+  cancelPasswordRecovery: () => Promise<void>;
 }
 
 const RegistryContext = createContext<RegistryContextValue | null>(null);
@@ -169,6 +173,16 @@ export function RegistryProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [schemaReady, setSchemaReady] = useState<boolean>(true);
   const [dbError, setDbError] = useState<string | null>(null);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(() => {
+    try {
+      const hasHashRecovery = window.location.hash.includes('type=recovery');
+      const hasQueryRecovery =
+        new URLSearchParams(window.location.search).get('type') === 'recovery';
+      return hasHashRecovery || hasQueryRecovery;
+    } catch {
+      return false;
+    }
+  });
 
   const persistActiveStudentId = useCallback((studentId: string | null) => {
     setActiveStudentId(studentId);
@@ -248,6 +262,14 @@ export function RegistryProvider({ children }: { children: React.ReactNode }) {
     const client = supabase;
     if (!client) return;
 
+    const hasRecoverySignal =
+      window.location.hash.includes('type=recovery') ||
+      new URLSearchParams(window.location.search).get('type') === 'recovery';
+    if (hasRecoverySignal) {
+      setIsPasswordRecovery(true);
+      setCurrentPage('admin-login');
+    }
+
     void client.auth.getSession().then(async ({ data }) => {
       const userId = data.session?.user?.id;
       if (userId) {
@@ -258,7 +280,11 @@ export function RegistryProvider({ children }: { children: React.ReactNode }) {
       }
     });
 
-    const { data: authSub } = client.auth.onAuthStateChange((_event, session) => {
+    const { data: authSub } = client.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+        setCurrentPage('admin-login');
+      }
       const userId = session?.user?.id;
       if (!userId) {
         setAdminUser(null);
@@ -540,6 +566,90 @@ export function RegistryProvider({ children }: { children: React.ReactNode }) {
       await supabase.auth.signOut();
     }
     setAdminUser(null);
+    setIsPasswordRecovery(false);
+    setCurrentPage('admin-login');
+  }, []);
+
+  const requestPasswordReset = useCallback(
+    async (email: string): Promise<ActionResult> => {
+      if (!supabase) {
+        return { ok: false, error: 'Supabase client is not configured.' };
+      }
+
+      const trimmedEmail = email.trim().toLowerCase();
+      if (!trimmedEmail || !trimmedEmail.includes('@')) {
+        return { ok: false, error: 'Please enter a valid admin email address.' };
+      }
+
+      const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
+        redirectTo: window.location.origin,
+      });
+
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+
+      return { ok: true };
+    },
+    []
+  );
+
+  const completePasswordReset = useCallback(
+    async (newPassword: string): Promise<ActionResult> => {
+      if (!supabase) {
+        return { ok: false, error: 'Supabase client is not configured.' };
+      }
+
+      if (newPassword.length < 6) {
+        return { ok: false, error: 'New password must be at least 6 characters.' };
+      }
+
+      const { data, error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) {
+        return { ok: false, error: error.message };
+      }
+
+      setIsPasswordRecovery(false);
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch {
+        // Ignore history errors
+      }
+
+      if (data.user) {
+        const profile = await loadAdminProfile(data.user.id);
+        if (profile) {
+          setAdminUser(profile);
+          setCurrentPage('admin-dashboard');
+          return { ok: true };
+        }
+      }
+
+      await supabase.auth.signOut();
+      setAdminUser(null);
+      return {
+        ok: false,
+        error:
+          'Password updated, but this account is not listed in public.admin_profiles.',
+      };
+    },
+    [loadAdminProfile]
+  );
+
+  const cancelPasswordRecovery = useCallback(async () => {
+    setIsPasswordRecovery(false);
+    try {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } catch {
+      // Ignore history errors
+    }
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    setAdminUser(null);
     setCurrentPage('admin-login');
   }, []);
 
@@ -567,6 +677,10 @@ export function RegistryProvider({ children }: { children: React.ReactNode }) {
       updateGroup,
       loginAdmin,
       logoutAdmin,
+      isPasswordRecovery,
+      requestPasswordReset,
+      completePasswordReset,
+      cancelPasswordRecovery,
     }),
     [
       currentPage,
@@ -591,6 +705,10 @@ export function RegistryProvider({ children }: { children: React.ReactNode }) {
       updateGroup,
       loginAdmin,
       logoutAdmin,
+      isPasswordRecovery,
+      requestPasswordReset,
+      completePasswordReset,
+      cancelPasswordRecovery,
     ]
   );
 
