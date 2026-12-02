@@ -70,9 +70,9 @@ export function GroupManagementPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left: All 7 Groups List */}
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
+        <div className="lg:col-span-5 min-w-0 bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
           {groups.map((grp) => {
             const count = getGroupOccupancy(grp.id);
             const active = selectedGroup?.id === grp.id;
@@ -98,7 +98,7 @@ export function GroupManagementPage() {
                       {grp.name}
                     </span>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-sm text-slate-900">
                           Group {grp.name}
                         </span>
@@ -108,7 +108,7 @@ export function GroupManagementPage() {
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-500 truncate mt-0.5">
+                      <div className="text-xs text-slate-500 break-words mt-0.5">
                         {grp.assignmentName}
                       </div>
                     </div>
@@ -134,7 +134,7 @@ export function GroupManagementPage() {
 
         {/* Right: Selected Group Details & Roster */}
         {selectedGroup && (
-          <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg p-6 space-y-6">
+          <section className="lg:col-span-7 min-w-0 bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
               <div className="space-y-1">
                 <div className="text-xs text-slate-500">
@@ -153,7 +153,7 @@ export function GroupManagementPage() {
               <button
                 type="button"
                 onClick={() => openEditGroup(selectedGroup)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-md cursor-pointer shrink-0 self-start"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span>Edit Group Info</span>
@@ -164,7 +164,7 @@ export function GroupManagementPage() {
               {selectedGroup.description}
             </p>
 
-            <div className="grid grid-cols-3 gap-4 py-3 border-y border-slate-100 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 py-3 border-y border-slate-100 text-sm">
               <div>
                 <div className="text-xs text-slate-500">Assigned</div>
                 <div className="font-mono tabular-nums font-semibold text-slate-900 mt-0.5">
@@ -210,7 +210,7 @@ export function GroupManagementPage() {
                     {selectedMembers.map((m) => (
                       <div key={m.id} className="p-3.5 flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="text-sm font-medium text-slate-900 truncate">
+                          <div className="text-sm font-medium text-slate-900 break-words">
                             {m.fullName}
                           </div>
                           <div className="text-xs text-slate-500 mt-0.5">
@@ -263,12 +263,12 @@ export function GroupManagementPage() {
       {/* Edit Group Modal */}
       {editingGroup && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-group-title"
         >
-          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full p-6 space-y-5">
+          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-5 my-auto">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
               <div>
                 <h2 id="edit-group-title" className="text-lg font-semibold text-slate-900">

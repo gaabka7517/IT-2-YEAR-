@@ -155,14 +155,14 @@ export function StudentDashboardPage() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Left Column: Profile + History */}
-          <div className="lg:col-span-5 space-y-6">
-            <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
+          <div className="lg:col-span-5 min-w-0 space-y-6">
+            <section className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-5">
               <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-slate-500">Registered Student</div>
-                  <h2 className="text-xl font-bold text-slate-900 mt-0.5">
+                  <h2 className="text-xl font-bold text-slate-900 mt-0.5 break-words">
                     {currentStudent.fullName}
                   </h2>
                   <div className="font-mono text-sm text-blue-700 font-medium mt-1">
@@ -173,27 +173,27 @@ export function StudentDashboardPage() {
               </div>
 
               <dl className="grid grid-cols-1 gap-3.5 text-sm">
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Department</dt>
-                  <dd className="text-slate-900 font-medium text-right">
+                <div className="flex flex-wrap justify-between gap-2 sm:gap-4">
+                  <dt className="text-slate-500 shrink-0">Department</dt>
+                  <dd className="text-slate-900 font-medium text-right break-words">
                     {currentStudent.department}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Academic Year</dt>
-                  <dd className="text-slate-900 font-medium text-right">
+                <div className="flex flex-wrap justify-between gap-2 sm:gap-4">
+                  <dt className="text-slate-500 shrink-0">Academic Year</dt>
+                  <dd className="text-slate-900 font-medium text-right break-words">
                     {currentStudent.academicYear}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Registered On</dt>
+                <div className="flex flex-wrap justify-between gap-2 sm:gap-4">
+                  <dt className="text-slate-500 shrink-0">Registered On</dt>
                   <dd className="font-mono tabular-nums text-slate-900 text-right">
                     {new Date(currentStudent.registeredAt).toLocaleDateString()}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Project / Assignment</dt>
-                  <dd className="text-slate-900 font-medium text-right">
+                <div className="flex flex-wrap justify-between gap-2 sm:gap-4">
+                  <dt className="text-slate-500 shrink-0">Project / Assignment</dt>
+                  <dd className="text-slate-900 font-medium text-right break-words">
                     {assignedGroup?.assignmentName ?? 'Single Course Assignment'}
                   </dd>
                 </div>
@@ -207,7 +207,7 @@ export function StudentDashboardPage() {
               </div>
             </section>
 
-            <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
+            <section className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-4">
               <h3 className="text-base font-semibold text-slate-900">
                 Group Assignment History
               </h3>
@@ -219,7 +219,7 @@ export function StudentDashboardPage() {
                 <ul className="divide-y divide-slate-100 text-sm">
                   {studentHistory.map((entry) => (
                     <li key={entry.id} className="py-3 first:pt-0 last:pb-0 space-y-1">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-medium text-slate-900 capitalize">
                           {entry.action}
                         </span>
@@ -227,7 +227,7 @@ export function StudentDashboardPage() {
                           {new Date(entry.createdAt).toLocaleDateString()}
                         </span>
                       </div>
-                      <div className="text-xs text-slate-600">
+                      <div className="text-xs text-slate-600 break-words">
                         {entry.fromGroupName ? `${entry.fromGroupName} → ` : ''}
                         {entry.toGroupName ?? 'Removed'} · {entry.reason ?? entry.actor}
                       </div>
@@ -239,9 +239,9 @@ export function StudentDashboardPage() {
           </div>
 
           {/* Right Column: Assigned Group & Roster */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 min-w-0 space-y-6">
             {assignedGroup && (
-              <section className="bg-white border border-slate-200 rounded-lg p-6 space-y-6">
+              <section className="bg-white border border-slate-200 rounded-lg p-5 sm:p-6 space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-slate-100 pb-5">
                   <div className="space-y-1">
                     <div className="text-xs text-slate-500">Assigned Group</div>
@@ -283,7 +283,7 @@ export function StudentDashboardPage() {
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-sm font-medium text-slate-900 truncate">
+                            <div className="text-sm font-medium text-slate-900 break-words">
                               {member.fullName}
                               {isSelf && (
                                 <span className="ml-1.5 text-xs font-normal text-blue-700">

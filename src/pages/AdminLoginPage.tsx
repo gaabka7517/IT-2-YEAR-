@@ -137,10 +137,10 @@ export function AdminLoginPage() {
 
   if (adminUser) {
     return (
-      <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-lg p-8 text-center space-y-4">
+      <div className="max-w-md mx-auto bg-white border border-slate-200 rounded-lg p-6 sm:p-8 text-center space-y-4">
         <h1 className="text-xl font-bold text-slate-900">Admin Session Active</h1>
         <p className="text-sm text-slate-600">
-          Signed in as <span className="font-medium text-slate-900">{adminUser.email}</span>.
+          Signed in as <span className="font-medium text-slate-900 break-all">{adminUser.email}</span>.
         </p>
         <button
           type="button"

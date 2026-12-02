@@ -246,7 +246,7 @@ export function StudentManagementPage() {
                   <div key={student.id} className="p-4 space-y-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <div className="font-semibold text-sm text-slate-900 truncate">
+                        <div className="font-semibold text-sm text-slate-900 break-words">
                           {student.fullName}
                         </div>
                         <div className="text-xs text-slate-500 mt-0.5">
@@ -262,29 +262,29 @@ export function StudentManagementPage() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={() => openTransferModal(student)}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md cursor-pointer"
+                        className="flex-1 min-w-[96px] min-h-[40px] inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md cursor-pointer"
                       >
-                        <ArrowLeftRight className="w-3.5 h-3.5" />
+                        <ArrowLeftRight className="w-3.5 h-3.5 shrink-0" />
                         <span>Transfer</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => openEditModal(student)}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md cursor-pointer"
+                        className="flex-1 min-w-[80px] min-h-[40px] inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 hover:bg-slate-100 rounded-md cursor-pointer"
                       >
-                        <Pencil className="w-3.5 h-3.5" />
+                        <Pencil className="w-3.5 h-3.5 shrink-0" />
                         <span>Edit</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => openDeleteModal(student)}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1 px-2 py-2 text-xs font-medium text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 rounded-md cursor-pointer"
+                        className="flex-1 min-w-[88px] min-h-[40px] inline-flex items-center justify-center gap-1 px-2.5 py-2 text-xs font-medium text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 rounded-md cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-3.5 h-3.5 shrink-0" />
                         <span>Delete</span>
                       </button>
                     </div>
@@ -371,12 +371,12 @@ export function StudentManagementPage() {
       {/* Transfer Modal */}
       {transferTarget && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="transfer-modal-title"
         >
-          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full p-6 space-y-5">
+          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-5 my-auto">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
               <div>
                 <h2 id="transfer-modal-title" className="text-lg font-semibold text-slate-900">
@@ -481,12 +481,12 @@ export function StudentManagementPage() {
       {/* Edit Modal */}
       {editTarget && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="edit-modal-title"
         >
-          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full p-6 space-y-5">
+          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-5 my-auto">
             <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-3">
               <div>
                 <h2 id="edit-modal-title" className="text-lg font-semibold text-slate-900">
@@ -568,12 +568,12 @@ export function StudentManagementPage() {
       {/* Delete Confirmation Modal */}
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="delete-modal-title"
         >
-          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full p-6 space-y-5">
+          <div className="bg-white border border-slate-200 rounded-lg max-w-md w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-5 my-auto">
             <div className="space-y-1">
               <h2 id="delete-modal-title" className="text-lg font-semibold text-slate-900">
                 Remove Student Registration

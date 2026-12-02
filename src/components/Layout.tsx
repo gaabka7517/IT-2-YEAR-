@@ -84,7 +84,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   if (isAdminWorkspace && adminUser) {
     return (
-      <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+      <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-slate-50 text-slate-900 flex">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200">
           <div className="h-16 px-6 flex items-center bg-blue-950 border-b border-blue-900">
@@ -151,9 +151,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onClick={() => setMobileMenuOpen(false)}
               aria-hidden="true"
             />
-            <aside className="relative w-72 max-w-[85vw] bg-white h-full flex flex-col border-r border-slate-200 z-10">
-              <div className="h-16 px-5 flex items-center justify-between bg-blue-950 border-b border-blue-900">
-                <span className="text-lg font-bold tracking-tight text-white">
+            <aside className="relative w-72 max-w-[85vw] bg-white h-full max-h-dvh overflow-y-auto flex flex-col border-r border-slate-200 z-10">
+              <div className="h-16 px-5 flex items-center justify-between bg-blue-950 border-b border-blue-900 shrink-0">
+                <span className="text-base sm:text-lg font-bold tracking-tight text-white">
                   IT SECOND YEAR
                 </span>
                 <button
@@ -165,7 +165,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <X className="w-5 h-5" />
                 </button>
               </div>
-              <nav className="flex-1 px-3 py-4 space-y-1">
+              <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
                 {ADMIN_NAV_ITEMS.map(({ page, label, icon: Icon }) => {
                   const active = currentPage === page;
                   return (
@@ -207,21 +207,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
 
         {/* Main Admin Content */}
-        <div className="flex-1 lg:pl-64 flex flex-col min-w-0 overflow-x-hidden">
-          <header className="h-16 bg-blue-950 text-white border-b border-blue-900 px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
-            <div className="flex items-center gap-3 min-w-0">
+        <div className="flex-1 lg:pl-64 flex flex-col min-w-0 w-full overflow-x-hidden">
+          <header className="min-h-16 bg-blue-950 text-white border-b border-blue-900 px-3 sm:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4 sticky top-0 z-30">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden p-2 -ml-2 text-blue-100 hover:text-white cursor-pointer"
+                className="lg:hidden p-2 -ml-1 text-blue-100 hover:text-white cursor-pointer shrink-0"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-sm text-blue-200 truncate">
-                <span className="hidden sm:inline">Admin Workspace</span>
-                <span className="hidden sm:inline" aria-hidden="true">/</span>
-                <span className="font-semibold text-white truncate">
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-blue-200 min-w-0">
+                <span className="hidden sm:inline shrink-0">Admin Workspace</span>
+                <span className="hidden sm:inline shrink-0" aria-hidden="true">/</span>
+                <span className="font-semibold text-white break-words leading-tight">
                   {PAGE_TITLES[currentPage]}
                 </span>
               </div>
@@ -231,7 +231,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => handleNavigate('register')}
-                className="px-3 sm:px-4 py-2 text-xs font-semibold text-blue-950 bg-white hover:bg-blue-50 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-2.5 sm:px-4 py-2 text-[11px] sm:text-xs font-semibold text-blue-950 bg-white hover:bg-blue-50 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 New Registration
               </button>
@@ -240,7 +240,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {databaseNotice}
 
-          <main className="flex-1 px-4 sm:px-6 lg:px-8 py-5 sm:py-8 max-w-7xl w-full mx-auto">
+          <main className="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-10 sm:pb-12 max-w-7xl w-full mx-auto">
             {children}
           </main>
         </div>
@@ -250,13 +250,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   // Public / Student Portal Shell
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col overflow-x-hidden">
+    <div className="min-h-screen w-full max-w-full bg-slate-50 text-slate-900 flex flex-col overflow-x-hidden">
       <header className="bg-blue-950 text-white border-b border-blue-900 sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3 sm:gap-8">
           <button
             type="button"
             onClick={() => handleNavigate('register')}
-            className="text-lg font-bold tracking-tight text-white hover:text-blue-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-base sm:text-lg font-bold tracking-tight text-white hover:text-blue-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             IT SECOND YEAR
           </button>
@@ -319,7 +319,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-blue-900 bg-blue-950 px-4 py-3 space-y-1">
+          <div className="md:hidden border-t border-blue-900 bg-blue-950 px-4 py-3 space-y-1 max-h-[calc(100dvh-4rem)] overflow-y-auto">
             <button
               type="button"
               onClick={() => handleNavigate('register')}
@@ -361,12 +361,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {databaseNotice}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10">
+      <main className="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10 pb-10 sm:pb-12">
         {children}
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-5 px-4 sm:px-8 text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4">
           <span>IT SECOND YEAR · Groups A–G (Max 5 students per group)</span>
           <span>Supabase PostgreSQL Live Registry</span>
         </div>

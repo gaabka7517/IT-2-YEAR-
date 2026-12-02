@@ -120,11 +120,11 @@ export function StudentRegistrationPage() {
       </div>
 
       {/* Main Split Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         {/* Left: Registration Form or Green Success State */}
         <section
           aria-label="Registration Form"
-          className={`lg:col-span-7 rounded-lg p-6 sm:p-8 border transition-colors ${
+          className={`lg:col-span-7 min-w-0 rounded-lg p-5 sm:p-8 border transition-colors ${
             successStudent
               ? 'bg-emerald-50 border-emerald-500'
               : 'bg-white border-slate-200'
@@ -177,21 +177,21 @@ export function StudentRegistrationPage() {
                 </div>
               </dl>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => {
                     setSuccessStudent(null);
                     setError(null);
                   }}
-                  className="px-4 py-2.5 text-sm font-medium text-emerald-900 bg-white border border-emerald-300 hover:bg-emerald-100 rounded-md transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2.5 text-sm font-medium text-emerald-900 bg-white border border-emerald-300 hover:bg-emerald-100 rounded-md transition-colors cursor-pointer text-center"
                 >
                   Register Another Student
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('student-dashboard')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition-colors cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-md transition-colors cursor-pointer"
                 >
                   <span>View Student Dashboard</span>
                   <ArrowRight className="w-4 h-4" />
@@ -352,14 +352,14 @@ export function StudentRegistrationPage() {
                   />
                 </div>
 
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100">
+                <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100">
                   <p className="text-xs text-slate-500">
                     Group transfers after registration require coordinator approval.
                   </p>
                   <button
                     type="submit"
                     disabled={isSubmitting || isLoading || !schemaReady || openSeats === 0}
-                    className="px-6 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 disabled:cursor-not-allowed rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-2.5 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 disabled:cursor-not-allowed rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {isSubmitting ? 'Registering...' : 'Complete Registration'}
                   </button>
@@ -370,7 +370,7 @@ export function StudentRegistrationPage() {
         </section>
 
         {/* Right: Interactive Group A-G Availability Matrix */}
-        <aside className="lg:col-span-5 space-y-4">
+        <aside className="lg:col-span-5 min-w-0 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-slate-900">
               02. Live Group Capacity (Groups A–G)
@@ -424,7 +424,7 @@ export function StudentRegistrationPage() {
                               </span>
                             )}
                           </div>
-                          <p className="text-xs text-slate-500 mt-0.5 truncate">
+                          <p className="text-xs text-slate-500 mt-0.5 break-words">
                             {grp.assignmentName}
                           </p>
                         </div>
