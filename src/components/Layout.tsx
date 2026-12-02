@@ -87,11 +87,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen bg-slate-50 text-slate-900 flex">
         {/* Desktop Sidebar */}
         <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200">
-          <div className="h-16 px-6 flex items-center border-b border-slate-200">
+          <div className="h-16 px-6 flex items-center bg-blue-950 border-b border-blue-900">
             <button
               type="button"
               onClick={() => handleNavigate('admin-dashboard')}
-              className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-lg font-bold tracking-tight text-white hover:text-blue-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               IT SECOND YEAR
             </button>
@@ -107,7 +107,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => handleNavigate(page)}
                   className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-blue-950 text-white'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                   }`}
                 >
@@ -152,15 +152,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
               aria-hidden="true"
             />
             <aside className="relative w-72 max-w-[85vw] bg-white h-full flex flex-col border-r border-slate-200 z-10">
-              <div className="h-16 px-5 flex items-center justify-between border-b border-slate-200">
-                <span className="text-lg font-bold tracking-tight text-slate-900">
+              <div className="h-16 px-5 flex items-center justify-between bg-blue-950 border-b border-blue-900">
+                <span className="text-lg font-bold tracking-tight text-white">
                   IT SECOND YEAR
                 </span>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation menu"
-                  className="p-2 text-slate-500 hover:text-slate-900 cursor-pointer"
+                  className="p-2 text-blue-100 hover:text-white cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -175,7 +175,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       onClick={() => handleNavigate(page)}
                       className={`w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium rounded-md transition-colors cursor-pointer ${
                         active
-                          ? 'bg-slate-900 text-white'
+                          ? 'bg-blue-950 text-white'
                           : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                       }`}
                     >
@@ -208,20 +208,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
         {/* Main Admin Content */}
         <div className="flex-1 lg:pl-64 flex flex-col min-w-0 overflow-x-hidden">
-          <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
+          <header className="h-16 bg-blue-950 text-white border-b border-blue-900 px-4 sm:px-8 flex items-center justify-between gap-4 sticky top-0 z-30">
             <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 cursor-pointer"
+                className="lg:hidden p-2 -ml-2 text-blue-100 hover:text-white cursor-pointer"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <div className="flex items-center gap-2 text-sm text-slate-500 truncate">
+              <div className="flex items-center gap-2 text-sm text-blue-200 truncate">
                 <span className="hidden sm:inline">Admin Workspace</span>
                 <span className="hidden sm:inline" aria-hidden="true">/</span>
-                <span className="font-semibold text-slate-900 truncate">
+                <span className="font-semibold text-white truncate">
                   {PAGE_TITLES[currentPage]}
                 </span>
               </div>
@@ -231,7 +231,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => handleNavigate('register')}
-                className="px-3 sm:px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2 text-xs font-semibold text-blue-950 bg-white hover:bg-blue-50 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 New Registration
               </button>
@@ -251,24 +251,24 @@ export function Layout({ children }: { children: React.ReactNode }) {
   // Public / Student Portal Shell
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col overflow-x-hidden">
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <header className="bg-blue-950 text-white border-b border-blue-900 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-8">
           <button
             type="button"
             onClick={() => handleNavigate('register')}
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="text-lg font-bold tracking-tight text-white hover:text-blue-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             IT SECOND YEAR
           </button>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-blue-100">
             <button
               type="button"
               onClick={() => handleNavigate('register')}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 currentPage === 'register'
-                  ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-blue-700'
-                  : 'hover:text-slate-900'
+                  ? 'text-white underline underline-offset-8 decoration-2 decoration-white'
+                  : 'hover:text-white'
               }`}
             >
               Register
@@ -278,8 +278,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onClick={() => handleNavigate('student-dashboard')}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 currentPage === 'student-dashboard'
-                  ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-blue-700'
-                  : 'hover:text-slate-900'
+                  ? 'text-white underline underline-offset-8 decoration-2 decoration-white'
+                  : 'hover:text-white'
               }`}
             >
               Student Dashboard
@@ -289,8 +289,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onClick={() => handleNavigate('admin-login')}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 currentPage === 'admin-login'
-                  ? 'text-slate-900 underline underline-offset-8 decoration-2 decoration-blue-700'
-                  : 'hover:text-slate-900'
+                  ? 'text-white underline underline-offset-8 decoration-2 decoration-white'
+                  : 'hover:text-white'
               }`}
             >
               Admin Login
@@ -303,7 +303,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onClick={() =>
                 handleNavigate(adminUser ? 'admin-dashboard' : 'admin-login')
               }
-              className="hidden sm:inline-flex px-4 py-2 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline-flex px-4 py-2 text-xs font-semibold text-blue-950 bg-white hover:bg-blue-50 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {adminUser ? 'Admin Workspace' : 'Admin Portal'}
             </button>
@@ -311,7 +311,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 text-slate-600 hover:text-slate-900 cursor-pointer"
+              className="md:hidden p-2 text-blue-100 hover:text-white cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -319,14 +319,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+          <div className="md:hidden border-t border-blue-900 bg-blue-950 px-4 py-3 space-y-1">
             <button
               type="button"
               onClick={() => handleNavigate('register')}
               className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md cursor-pointer ${
                 currentPage === 'register'
-                  ? 'bg-slate-100 text-slate-900'
-                  : 'text-slate-600'
+                  ? 'bg-blue-900 text-white'
+                  : 'text-blue-100 hover:bg-blue-900/60 hover:text-white'
               }`}
             >
               Student Registration
@@ -336,8 +336,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               onClick={() => handleNavigate('student-dashboard')}
               className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md cursor-pointer ${
                 currentPage === 'student-dashboard'
-                  ? 'bg-slate-100 text-slate-900'
-                  : 'text-slate-600'
+                  ? 'bg-blue-900 text-white'
+                  : 'text-blue-100 hover:bg-blue-900/60 hover:text-white'
               }`}
             >
               Student Dashboard
@@ -349,8 +349,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               }
               className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md cursor-pointer ${
                 currentPage === 'admin-login'
-                  ? 'bg-slate-100 text-slate-900'
-                  : 'text-slate-600'
+                  ? 'bg-blue-900 text-white'
+                  : 'text-blue-100 hover:bg-blue-900/60 hover:text-white'
               }`}
             >
               {adminUser ? 'Admin Workspace' : 'Admin Login'}
